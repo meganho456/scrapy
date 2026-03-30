@@ -149,6 +149,7 @@ module = [
     "pytest_twisted",
     "robotexclusionrulesparser",
     "testfixtures",
+    "uvloop",
     "zope.interface.*",
 ]
 ignore_missing_imports = true

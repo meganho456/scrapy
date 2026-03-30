@@ -206,7 +206,7 @@ class TestCrawlerProcessSubprocessBase(ScriptRunnerMixin):
         assert "The value of FOO is 42" in log
 
     def _test_shutdown_graceful(self, script: str = "sleeping.py") -> None:
-        sig = signal.SIGINT if sys.platform != "win32" else signal.SIGBREAK  # type: ignore[attr-defined]
+        sig = signal.SIGINT if sys.platform != "win32" else signal.SIGBREAK
         args = self.get_script_args(script, "3")
         p = PopenSpawn(args, timeout=5, env=get_script_run_env())
         p.expect_exact("Spider opened")
@@ -220,7 +220,7 @@ class TestCrawlerProcessSubprocessBase(ScriptRunnerMixin):
         self._test_shutdown_graceful()
 
     async def _test_shutdown_forced(self, script: str = "sleeping.py") -> None:
-        sig = signal.SIGINT if sys.platform != "win32" else signal.SIGBREAK  # type: ignore[attr-defined]
+        sig = signal.SIGINT if sys.platform != "win32" else signal.SIGBREAK
         args = self.get_script_args(script, "10")
         p = PopenSpawn(args, timeout=5, env=get_script_run_env())
         p.expect_exact("Spider opened")
